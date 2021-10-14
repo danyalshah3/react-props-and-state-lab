@@ -15,6 +15,37 @@ class App extends React.Component {
     }
   }
 
+  onFindPetsClick = () => {
+    let url = '/api/pets'
+
+    if (this.state.filters.type !== 'all'){
+      url += `?type=${this.state.filters.type}`
+    }
+    fetch(url)
+    .then(res => res.json())
+    .then(pets => this.setState({pets}))
+  }
+
+  onChangeType = (e) => {
+    this.setState({
+    filters: {
+      ...this.state.filter,
+      type: e
+    }
+    })
+  }
+
+  onAdoptPet = (petId) => {
+    // const pets = this.state.pets.map(pet => console.log(pet))
+  // find a particular pet by its pet id
+  // change the adopted status of one pet
+  const changePet = this.state.pets.find(pet => pet.id === petId)
+  console.log(changePet)
+    changePet.isAdopted = true
+  //  
+  }
+
+
   render() {
     return (
       <div className="ui container">
@@ -23,11 +54,11 @@ class App extends React.Component {
         </header>
         <div className="ui container">
           <div className="ui grid">
-            <div className="four wide column">
-              <Filters />
+            <div className="four wide column"> 
+              <Filters filters={this.state.filters} onChangeType={() => this.onChangeType()} onFindPetsClick={() => this.onFindPetsClick()}/>
             </div>
             <div className="twelve wide column">
-              <PetBrowser />
+              <PetBrowser pets={this.state.pets} onAdoptPet={this.onAdoptPet} />
             </div>
           </div>
         </div>
